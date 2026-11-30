@@ -231,6 +231,58 @@ def main():
     plt.savefig(os.path.join(args.outdir, "confusion_matrix.png"), dpi=200)
     print(f"Wrote {os.path.abspath(args.out)} and files in {os.path.abspath(args.outdir)}")
 
+        # ---------- Figure 1: model comparison (grouped bar) ----------
+    comp = pd.DataFrame(metrics["all_models"]).T.drop(index="Fleming dominant rule")
+    comp.columns = ["Accuracy", "Macro Precision", "Macro Recall", "Macro F1"]
+    ax = comp.T.plot(kind="bar", figsize=(8, 5), width=0.7)
+    for c in ax.containers:
+        ax.bar_label(c, fmt="%.2f", fontsize=8, padding=2)
+    ax.set_ylim(0, 1.1)
+    ax.set_ylabel("Score")
+    ax.set_title(f"Model comparison ({folds}-fold CV, n={n})")
+    plt.xticks(rotation=0)
+    plt.legend(title="Model", loc="lower right")
+    plt.tight_layout()
+    plt.savefig(os.path.join(args.outdir, "model_comparison.png"), dpi=200)
+    plt.close()
+
+    # ---------- Figure 2: per-class performance (grouped bar) ----------
+    pc = pd.DataFrame(b["per_class"]).T.loc[LABELS, ["precision", "recall", "f1-score"]]
+    pc.index = [NAMES[l] for l in LABELS]
+    ax = pc.plot(kind="bar", figsize=(8, 5), width=0.7)
+    for c in ax.containers:
+        ax.bar_label(c, fmt="%.2f", fontsize=8, padding=2)
+    ax.set_ylim(0, 1.1)
+    ax.set_ylabel("Score")
+    ax.set_title(f"Per-class performance - {best}")
+    plt.xticks(rotation=0)
+    plt.legend(loc="lower right")
+    plt.tight_layout()
+    plt.savefig(os.path.join(args.outdir, "per_class_performance.png"), dpi=200)
+    plt.close()
+
+    # ---------- Figure 3: learning curve (line graph) ----------
+    from sklearn.model_selection import learning_curve
+
+    plt.figure(figsize=(8, 5))
+    for name, model in models.items():
+        sizes, _, test_scores = learning_curve(
+            model, X, y, cv=cv, scoring="f1_macro",
+            train_sizes=np.linspace(0.4, 1.0, 5), random_state=42,
+        )
+        mean, std = test_scores.mean(axis=1), test_scores.std(axis=1)
+        plt.plot(sizes, mean, marker="o", label=name)
+        plt.fill_between(sizes, mean - std, mean + std, alpha=0.15)
+    plt.xlabel("Number of training students")
+    plt.ylabel("Macro F1 (validation)")
+    plt.ylim(0, 1.05)
+    plt.title("Learning curve")
+    plt.grid(alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(os.path.join(args.outdir, "learning_curve.png"), dpi=200)
+    plt.close()
+
 
 if __name__ == "__main__":
     main()

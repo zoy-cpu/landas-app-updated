@@ -1,0 +1,4 @@
+,accuracy,macro_precision,macro_recall,macro_f1
+Fleming dominant rule,1.0,1.0,1.0,1.0
+Decision Tree,0.7727,0.8259,0.7534,0.77
+Neural Network,0.7727,0.7784,0.7965,0.7732

@@ -1,9 +1,9 @@
 {
   "best_model": "Neural Network",
-  "accuracy": 0.7,
-  "macro_f1": 0.7041666666666666,
-  "macro_precision": 0.7708333333333334,
-  "macro_recall": 0.6875,
+  "accuracy": 0.7727272727272727,
+  "macro_f1": 0.7731900452488687,
+  "macro_precision": 0.7783653846153846,
+  "macro_recall": 0.796474358974359,
   "labels": [
     "V",
     "A",
@@ -12,58 +12,58 @@
   ],
   "per_class": {
     "V": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 2.0
+      "precision": 0.875,
+      "recall": 0.5833333333333334,
+      "f1-score": 0.7,
+      "support": 12.0
     },
     "A": {
-      "precision": 1.0,
-      "recall": 0.5,
-      "f1-score": 0.6666666666666666,
-      "support": 2.0
+      "precision": 0.7692307692307693,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8,
+      "support": 12.0
     },
     "R": {
-      "precision": 0.75,
-      "recall": 0.75,
-      "f1-score": 0.75,
-      "support": 4.0
+      "precision": 0.7692307692307693,
+      "recall": 0.7692307692307693,
+      "f1-score": 0.7692307692307693,
+      "support": 13.0
     },
     "K": {
-      "precision": 0.3333333333333333,
-      "recall": 0.5,
-      "f1-score": 0.4,
-      "support": 2.0
+      "precision": 0.7,
+      "recall": 1.0,
+      "f1-score": 0.8235294117647058,
+      "support": 7.0
     }
   },
   "confusion_matrix": [
     [
+      7,
+      1,
       2,
+      2
+    ],
+    [
       0,
-      0,
+      10,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      10,
       0
     ],
     [
       0,
-      1,
-      0,
-      1
-    ],
-    [
       0,
       0,
-      3,
-      1
-    ],
-    [
-      0,
-      0,
-      1,
-      1
+      7
     ]
   ],
-  "n_total": 10,
-  "folds": 2,
+  "n_total": 44,
+  "folds": 5,
   "all_models": {
     "Fleming dominant rule": {
       "accuracy": 1.0,
@@ -72,18 +72,18 @@
       "macro_f1": 1.0
     },
     "Decision Tree": {
-      "accuracy": 0.4,
-      "macro_precision": 0.1,
-      "macro_recall": 0.25,
-      "macro_f1": 0.14285714285714285
+      "accuracy": 0.7727272727272727,
+      "macro_precision": 0.8259396853146853,
+      "macro_recall": 0.7534340659340659,
+      "macro_f1": 0.7700324675324675
     },
     "Neural Network": {
-      "accuracy": 0.7,
-      "macro_precision": 0.7708333333333334,
-      "macro_recall": 0.6875,
-      "macro_f1": 0.7041666666666666
+      "accuracy": 0.7727272727272727,
+      "macro_precision": 0.7783653846153846,
+      "macro_recall": 0.796474358974359,
+      "macro_f1": 0.7731900452488687
     }
   },
-  "generated_at": "2026-11-22T12:38:59",
-  "note": "2-fold cross-validation against Fleming VARK labels derived from q1..q16. Best model selected by cross-validation Macro F1. Small sample (n=10); treat results as preliminary."
+  "generated_at": "2026-11-23T15:16:20",
+  "note": "5-fold cross-validation against Fleming VARK labels derived from q1..q16. Best model selected by cross-validation Macro F1. Small sample (n=44); treat results as preliminary."
 }
